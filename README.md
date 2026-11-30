@@ -22,14 +22,16 @@
 | Metric | Value |
 |--------|-------|
 | Autonomous automations registered | 96 (12 active) |
-| Agents on the governance plane | 17 |
-| Fleet posture score | 74 / 100 |
+| Agents on the governance plane | 18 |
+| Fleet posture score | 72 / 100 |
 | Governance policies / compliance controls | 15 / 24 |
 | Marketplace listings | 83 (all QC 95-100%) |
 | Marketplace transactions | 0 |
 | Skills in the library | 287 |
-| Public repositories | 219 |
-| Days operational | 479 |
+| Live routes served | 524 (394 pages, 130 APIs) |
+| Arena episodes | 1,199 (859 solved) |
+| Public repositories | 224 |
+| Days operational | 486 |
 | Uptime | 99.5% |
 
 ## 📦 What's Inside
@@ -60,6 +62,7 @@ Getting started: [docs/GETTING_STARTED.md](./docs/GETTING_STARTED.md)
 - **Agent reinforcement arena** — 9 scored environments where the environment, not the agent, computes reward; 1,138 episodes recorded, 828 solved, policy cards reallocated by UCB and promoted only after held-out evaluation.
 - **Client delivery pipeline** — two governed agents, one building and one independently reviewing, with a public intake form and per-run traces.
 - **OpenAI-compatible AI gateway** — streaming chat completions with tool-call passthrough and eight model routes across six providers, so editor extensions share one endpoint.
+- **Live newsroom** — 99 publisher feeds across nine desks swept every 150 seconds, clustered so one story per event carries the outlets that told it, who filed first, headline revisions, coverage regions and a dissenting outlet; ships a world map, arc dossiers, an embeddable widget and its own RSS/JSON Feed.
 
 ## 🔗 Related Repos
 
