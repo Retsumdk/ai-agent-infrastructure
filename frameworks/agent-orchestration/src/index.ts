@@ -40,7 +40,8 @@ export interface AgentMessage {
 }
 
 export interface OrchestratorConfig {
-  agents: AgentConfig[];
+  /** Plain configs, ready-made agents, or a mix of both. */
+  agents: (AgentConfig | Agent)[];
   hubName?: string;
   telegramNotifications?: {
     enabled: boolean;
@@ -98,6 +99,10 @@ export class Agent {
     };
   }
   
+  get name(): string {
+    return this.config.name;
+  }
+
   async start(hub: HubInterface, orchestrator: AgentOrchestrator) {
     this.job = new CronJob(
       this.config.schedule,
@@ -254,9 +259,9 @@ export class AgentOrchestrator {
     this.config = config;
     this.hub = new Hub(config.hubName || 'default-hub');
     
-    for (const agentConfig of config.agents) {
-      const agent = new Agent(agentConfig);
-      this.agents.set(agentConfig.name, agent);
+    for (const entry of config.agents) {
+      const agent = entry instanceof Agent ? entry : new Agent(entry);
+      this.agents.set(agent.name, agent);
     }
   }
   

@@ -2,13 +2,13 @@
   "name": "ai-agent-infrastructure",
   "version": "1.0.0",
   "description": "Production-ready frameworks for building autonomous AI agents, multi-agent systems, and agent marketplaces",
-  "main": "index.js",
   "type": "module",
   "scripts": {
     "test": "bun test",
     "lint": "eslint . --ext .ts,.tsx",
-    "build": "bun build",
-    "docs": "typedoc --out docs ./frameworks"
+    "build": "bun build frameworks/agent-orchestration/src/index.ts frameworks/marketplace-sdk/src/index.ts tools/agent-monitor/src/index.ts --target=node --outdir=dist",
+    "docs": "typedoc --out docs ./frameworks",
+    "typecheck": "bunx tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -41,6 +41,13 @@
     "tools/*"
   ],
   "dependencies": {
-    "cron": "4"
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "cron": "^4.4.0"
+  },
+  "exports": {
+    "./agent-orchestration": "./frameworks/agent-orchestration/src/index.ts",
+    "./marketplace-sdk": "./frameworks/marketplace-sdk/src/index.ts",
+    "./agent-monitor": "./tools/agent-monitor/src/index.ts"
   }
 }

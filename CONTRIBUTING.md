@@ -109,7 +109,7 @@ ai-agent-infrastructure/
 ## Questions?
 
 - Open a [Discussion](https://github.com/Retsumdk/ai-agent-infrastructure/discussions)
-- Email: thebookmasterofficialofficial@gmail.com
+- Email: retsumdk@gmail.com
 
 ## License
 

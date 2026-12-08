@@ -1,21 +1,52 @@
-[![Build](https://github.com/Retsumdk/ai-agent-infrastructure/workflows/CI/badge.svg)](https://github.com/Retsumdk/ai-agent-infrastructure/actions)
-[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Node.js](https://img.shields.io/badge/node.js-20-green?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![MIT License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-
-# Retsumdk - AI Agent Infrastructure
-
-[![Build](https://github.com/Retsumdk/ai-agent-infrastructure/workflows/CI/badge.svg)](https://github.com/Retsumdk/ai-agent-infrastructure/actions)
-
+# Retsumdk — AI Agent Infrastructure
 
 > Production-ready frameworks for building autonomous AI agents, multi-agent systems, and agent marketplaces.
 
-[![GitHub stars](https://img.shields.io/github/stars/Retsumdk/ai-agent-infrastructure?style=social)](https://github.com/Retsumdk/ai-agent-infrastructure)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/Retsumdk/ai-agent-infrastructure/workflows/CI/badge.svg)](https://github.com/Retsumdk/ai-agent-infrastructure/actions)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg)](https://www.typescriptlang.org/)
+[![CI](https://github.com/Retsumdk/ai-agent-infrastructure/actions/workflows/ci.yml/badge.svg)](https://github.com/Retsumdk/ai-agent-infrastructure/actions)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square)](https://www.typescriptlang.org/)
+[![Bun](https://img.shields.io/badge/runs%20on-Bun-f472b6?style=flat-square)](https://bun.sh)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
+## Quick start
 
+```bash
+git clone https://github.com/Retsumdk/ai-agent-infrastructure
+cd ai-agent-infrastructure
+bun install
+bun test        # 8 pass, 0 fail
+bun run build   # bundles all three entry points into dist/
+```
+
+An agent is a name, a cron schedule and a task; the orchestrator owns the hub, the health loop and the shutdown:
+
+```ts
+import { Agent, AgentOrchestrator } from '../frameworks/agent-orchestration/src/index.ts';
+
+const greeter = new Agent({
+  name: 'GREETER',
+  schedule: '0 * * * *',
+  task: async (context) => {
+    context.logger.info('hello from the scheduled task');
+  },
+});
+
+const orchestrator = new AgentOrchestrator({ agents: [greeter], hubName: 'QUICKSTART' });
+await orchestrator.start();
+await orchestrator.stop();
+```
+
+```
+$ bun examples/quickstart.ts
+Starting orchestrator with 1 agents
+Agent GREETER started
+Agent GREETER stopped
+```
+
+The monitoring CLI is an entry point too:
+
+```bash
+bun dist/tools/agent-monitor/src/index.js --help
+```
 
 ## 📊 Key Metrics (December 2026)
 

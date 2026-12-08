@@ -1,9 +1,11 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,6 +14,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - run: bun install --ignore-scripts
-      - run: bun test || true
-      - run: bun run build || true
+      - run: bun install --frozen-lockfile
+      - name: Unit tests
+        run: bun test
+      - name: Bundle the three entry points
+        run: bun run build
+      - name: Run the quickstart example
+        run: bun examples/quickstart.ts
+      - name: Agent monitor CLI answers --help
+        run: bun dist/tools/agent-monitor/src/index.js --help

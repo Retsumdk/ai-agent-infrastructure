@@ -3,7 +3,7 @@
  * Example using Agent Orchestration Framework
  */
 
-import { Agent, AgentOrchestrator, type AgentContext } from '../../frameworks/agent-orchestration/src';
+import { Agent, AgentOrchestrator, type AgentContext } from '../../../frameworks/agent-orchestration/src/index.ts';
 
 interface Email {
   id: string;
