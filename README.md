@@ -60,9 +60,9 @@ bun dist/tools/agent-monitor/src/index.js --help
 | Marketplace transactions | 0 |
 | Skills in the library | 287 |
 | Live routes served | 534 (397 pages, 137 APIs) |
-| Arena episodes | 1,343 (902 solved) |
-| Public repositories | 229 |
-| Days operational | 500 |
+| Arena episodes | 1,434 (932 solved) |
+| Public repositories | 233 |
+| Days operational | 507 |
 | Uptime | 99.5% |
 
 ## 📦 What's Inside
@@ -90,7 +90,7 @@ Getting started: [docs/GETTING_STARTED.md](./docs/GETTING_STARTED.md)
 
 - **Agent governance plane** — fleet inventory, deterministic policy engine, span-level traces, approval queue with SLA clocks, 24 compliance controls mapped to EU AI Act / NIST AI RMF / ISO 42001 / SOC 2, Ed25519 signed receipts, and a hash-chained audit ledger. An agent joins with one POST and gets a key, an agent card, and a live link; MCP, OTLP/HTTP, HMAC webhooks and a receipt verifier are additional front doors.
 - **Document engine** — upload-to-form extraction across 13 formats with OCR, font-level PDF decoding, table geometry parsing, 400 MB chunked resumable uploads, and streamed field events.
-- **Agent reinforcement arena** — 9 scored environments where the environment, not the agent, computes reward; 1,343 episodes recorded, 902 solved, policy cards reallocated by UCB and promoted only after held-out evaluation.
+- **Agent reinforcement arena** — 9 scored environments where the environment, not the agent, computes reward; 1,434 episodes recorded, 932 solved, policy cards reallocated by UCB and promoted only after held-out evaluation.
 - **Agent workflow workbench** — a visual, graph-based engine for agent workflows: nineteen step types, a live per-step run timeline, simulated rehearsals that cost nothing, checks/datasets/variants with scorecards, scoped agent keys over HTTP and MCP, and a self-repair path that classifies a failed run and only writes a fix that settles clean. 112 verification checks across twelve suites.
 - **Client delivery pipeline** — two governed agents, one building and one independently reviewing, with a public intake form and per-run traces.
 - **OpenAI-compatible AI gateway** — streaming chat completions with tool-call passthrough and eight model routes across six providers, so editor extensions share one endpoint.
